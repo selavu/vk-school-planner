@@ -1,0 +1,25 @@
+[Unit]
+Description=VK school planner
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=simple
+DynamicUser=yes
+StateDirectory=vk-class-planner
+StateDirectoryMode=0700
+WorkingDirectory=/var/lib/vk-class-planner
+EnvironmentFile=/etc/vk-class-planner.env
+Environment=DB_PATH=/var/lib/vk-class-planner/tasks.db
+Environment=BOT_TZ=Asia/Yekaterinburg
+ExecStart=/usr/bin/python3 -B -u /opt/vk-class-planner/bot.py
+Restart=on-failure
+RestartSec=10
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectHome=yes
+ProtectSystem=strict
+UMask=0077
+
+[Install]
+WantedBy=multi-user.target
